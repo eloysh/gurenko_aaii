@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>creator_kristina.ai — AI генерации</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://telegram.org/js/telegram-webapp.js"></script>
+</head>
+<body>
+  <div class="wrap">
+    <h1>creator_kristina.ai</h1>
+    <p class="muted">HF Inference Providers (serverless): видео по фото/тексту, картинки, чат, аудио.</p>
+
+    <div class="card">
+      <div class="row between">
+        <div>
+          <div class="label">Баланс</div>
+          <div id="credits" class="big">—</div>
+        </div>
+        <button id="btnRefresh" class="btn secondary">Обновить</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="label">Режим</div>
+      <select id="mode">
+        <option value="image">🖼️ Text → Image</option>
+        <option value="edit">🎨 Image → Image (редактирование)</option>
+        <option value="video">🎬 Text → Video</option>
+        <option value="animate">🎞️ Image → Video (оживить фото)</option>
+        <option value="chat">💬 GPT Chat</option>
+        <option value="tts">🔊 Text → Speech</option>
+        <option value="asr">🎤 Speech → Text</option>
+      </select>
+
+      <div class="label mt">Промпт / текст</div>
+      <textarea id="prompt" rows="4" placeholder="Напиши что генерировать…"></textarea>
+
+      <div id="fileBlock" class="mt">
+        <div class="label">Файл (для Image→Image / Image→Video / ASR)</div>
+        <input id="file" type="file" />
+      </div>
+
+      <div class="row mt">
+        <button id="btnGenerate" class="btn">Сгенерировать (−1 кредит)</button>
+        <button id="btnClear" class="btn secondary">Очистить</button>
+      </div>
+
+      <div id="status" class="muted mt"></div>
+
+      <div id="result" class="mt"></div>
+    </div>
+
+    <div class="card">
+      <h2>🎁 Бесплатная генерация за репост</h2>
+      <p class="muted">Поделись ссылкой на канал и бота — получи +1 кредит (выберешь: видео или фото).</p>
+      <div class="row">
+        <a id="channelLink" class="btn secondary" target="_blank" rel="noreferrer">Открыть канал</a>
+        <a id="botLink" class="btn secondary" target="_blank" rel="noreferrer">Открыть бота</a>
+      </div>
+      <div class="row mt">
+        <button id="btnShare" class="btn secondary">Поделиться</button>
+        <button id="btnClaim" class="btn">Я поделилась — дай бонус</button>
+      </div>
+      <div id="shareStatus" class="muted mt"></div>
+    </div>
+
+    <div class="footer muted">Если кредиты закончились — оплату/подписку подключим (Stars/карта) через бота.</div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
